@@ -29,7 +29,7 @@ npm ci
 
 ### 방법 A. Firebase 계정 없이 바로 보기
 
-Java 21 이상이 필요합니다. 터미널 두 개에서 하나씩 켠 뒤 http://localhost:5173 을 엽니다.
+Java 25 이상이 필요합니다. 터미널 두 개에서 하나씩 켠 뒤 http://localhost:5173 을 엽니다.
 
 ```
 npm run emulators
@@ -55,7 +55,7 @@ npm run dev
 |---|---|
 | `npm run lint` | 코드 규칙 |
 | `npm test` | 계산 함수, 훅, 화면 흐름 (Firebase는 가짜로 대체) |
-| `npm run test:emulator` | 실제 Firestore·Auth 에뮬레이터로 CRUD와 보안 규칙 (Java 21 이상) |
+| `npm run test:emulator` | 실제 Firestore·Auth 에뮬레이터로 CRUD와 보안 규칙 (Java 25 이상) |
 | `npm run build` | 배포용 빌드 |
 
 ## 3. 환경변수와 Firebase 준비
@@ -240,4 +240,4 @@ Vercel 기준입니다. [vercel.json](vercel.json)이 모든 주소를 `index.ht
 | "Firebase 환경변수가 없습니다" | `.env`의 4개 값을 채우고 개발 서버를 다시 켠다. 배포판이면 Vercel에 넣고 다시 배포한다 |
 | "권한이 없습니다"가 내 기록에도 나온다 | Firestore 규칙 탭에 `firestore.rules`를 게시했는지 확인한다 |
 | "이메일/비밀번호 로그인을 켜야 합니다" | Authentication > 로그인 방법에서 켠다 |
-| 에뮬레이터가 안 켜진다 | `java -version`이 21 이상인지, 8080·9099 포트를 다른 프로그램이 쓰는지 확인한다 |
+| 에뮬레이터가 안 켜진다 | `java -version`이 25 이상인지, 8080·9099 포트를 다른 프로그램이 쓰는지 확인한다 |

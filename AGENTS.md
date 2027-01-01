@@ -9,9 +9,9 @@ JavaScript로 쓴다. 상태 관리·폼·UI 라이브러리를 새로 넣지 �
 |---|---|
 | 설치 | `npm ci` |
 | 실행 (실제 Firebase, `.env` 필요) | `npm run dev` |
-| 실행 (내 컴퓨터의 에뮬레이터, 계정 불필요, Java 21 이상) | `npm run emulators`와 `npm run dev:emulator`를 터미널 두 개에서 |
+| 실행 (내 컴퓨터의 에뮬레이터, 계정 불필요, Java 25 이상) | `npm run emulators`와 `npm run dev:emulator`를 터미널 두 개에서 |
 | 린트 · 시험 · 빌드 | `npm run lint` · `npm test` · `npm run build` |
-| CRUD·보안 규칙 시험 (Java 21 이상) | `npm run test:emulator` |
+| CRUD·보안 규칙 시험 (Java 25 이상) | `npm run test:emulator` |
 
 커밋 전 검사는 `.claude/checks.json`에 적혀 있다. 명령을 바꾸면 두 곳을 같이 고친다.
 
