@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /cafes/{cafeId} {
+      // 화면의 검증(src/lib/validateCafe.js)과 같은 조건을 서버에서도 확인한다.
+      function isValidCafe() {
+        let cafe = request.resource.data;
+        return cafe.keys().hasOnly(['name', 'area', 'category', 'rating', 'memo',
+                                    'ownerId', 'ownerName', 'createdAt', 'updatedAt'])
+          && cafe.name is string && cafe.name.size() > 0 && cafe.name.size() <= 40
+          && cafe.area is string && cafe.area.size() > 0 && cafe.area.size() <= 20
+          && cafe.category in ['work', 'talk', 'dessert', 'coffee']
+          && cafe.rating is int && cafe.rating >= 1 && cafe.rating <= 5
+          && cafe.memo is string && cafe.memo.size() > 0 && cafe.memo.size() <= 500
+          && cafe.ownerName is string && cafe.ownerName.size() <= 20
+          && cafe.updatedAt == request.time;
+      }
+
+      function isOwner() {
+        return request.auth != null && request.auth.uid == resource.data.ownerId;
+      }
+
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && isValidCafe();
+      allow update: if isOwner()
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && isValidCafe();
+      allow delete: if isOwner();
+    }
+  }
+}
