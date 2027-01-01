@@ -1,0 +1,7 @@
+{
+  "checks": [
+    { "name": "lint", "paths": ["*.js", "*.jsx"], "run": "npm run lint", "if_exists": "node_modules" },
+    { "name": "test", "paths": ["*.js", "*.jsx"], "run": "npm test", "if_exists": "node_modules" },
+    { "name": "build", "paths": ["*.js", "*.jsx", "*.css", "*.html", "package.json"], "run": "npm run build", "if_exists": "node_modules" }
+  ]
+}

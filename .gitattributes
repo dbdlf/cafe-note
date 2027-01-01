@@ -1,0 +1,21 @@
+# 글 파일은 저장소 안에서 LF로 통일한다(Windows CRLF가 섞여 diff가 통째로 바뀌는 일을 막는다)
+* text=auto eol=lf
+
+# 윈도우 실행 파일은 CRLF여야 한다
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 셸 스크립트가 CRLF면 Git Bash·Mac에서 "$'\r': command not found"로 실패한다
+*.sh text eol=lf
+
+# 바이너리
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.zip binary
