@@ -3,7 +3,7 @@
 다녀온 동네 카페를 기록하고 둘러보는 React SPA입니다.
 
 - 소스 코드: https://github.com/dbdlf/cafe-note
-- 배포 주소: 아직 없습니다. [6. 배포](#6-배포)를 마친 뒤 이 줄에 적습니다.
+- 배포 주소: https://cafe-note-iota.vercel.app
 
 ![카페 목록 화면](docs/list.jpg)
 
@@ -228,7 +228,7 @@ Vercel 기준입니다. [vercel.json](vercel.json)이 모든 주소를 `index.ht
 | 원격 데이터 CRUD | [lib/cafes.js](src/lib/cafes.js) |
 | 폼 검증, 에러, 제출 중 상태 | [CafeForm](src/components/cafe/CafeForm.jsx), [useForm](src/hooks/useForm.js), [useSubmit](src/hooks/useSubmit.js) |
 | 상태 → 렌더링 3곳 이상 | 필터 → 목록, 입력 → 미리보기, 저장 → 버튼 잠김·알림, 로그인 → 헤더 메뉴 |
-| 배포 | 설정은 준비됨([vercel.json](vercel.json)), 배포는 아직 |
+| 배포 | https://cafe-note-iota.vercel.app (Vercel, [vercel.json](vercel.json)) |
 | 보너스: 전역 상태 | [AuthProvider](src/contexts/AuthProvider.jsx), [ToastProvider](src/contexts/ToastProvider.jsx) |
 | 보너스: 메모이제이션 | [CafeCard](src/components/cafe/CafeCard.jsx)(`memo`), [CafeListPage](src/pages/CafeListPage.jsx)(`useMemo`, `useCallback`) |
 | 보너스: 인증과 보호 라우트 | [lib/auth.js](src/lib/auth.js), [ProtectedRoute](src/components/layout/ProtectedRoute.jsx) |
